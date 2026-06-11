@@ -128,4 +128,14 @@ public class Matrix {
         
         return new Matrix(a.cols, a.rows, 0, 0, result);
     }
+
+    public int getRows() {
+        return this.rows;
+    }
+    public int getCols() {
+        return this.cols;
+    }
+    public float[][] getData() {
+        return this.data;
+    }
 }
