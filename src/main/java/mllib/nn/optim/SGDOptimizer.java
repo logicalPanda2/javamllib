@@ -1,5 +1,5 @@
 package mllib.nn.optim;
 
-public class Optimizer {
+public class SGDOptimizer {
     
 }
