@@ -4,6 +4,10 @@ import mllib.linalg.Vector;
 
 public class Swish {
     public static Vector activate(Vector z) {
+        if(z == null) {
+            throw new NullPointerException();
+        }
+
         var a = new float[z.getDims()];
         var data = z.getData();
         for(int i = 0; i < z.getDims(); i++) {
@@ -14,6 +18,10 @@ public class Swish {
     }
 
     public static Vector gradient(Vector a) {
+        if(a == null) {
+            throw new NullPointerException();
+        }
+        
         var grad = new float[a.getDims()];
         var data = a.getData();
         for(int i = 0; i < a.getDims(); i++) {

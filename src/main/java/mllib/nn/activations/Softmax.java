@@ -5,6 +5,10 @@ import mllib.linalg.Matrix;
 
 public class Softmax {
     public static Vector activate(Vector z) {
+        if(z == null) {
+            throw new NullPointerException();
+        }
+        
         var a = new float[z.getDims()];
         var data = z.getData();
 
@@ -28,15 +32,19 @@ public class Softmax {
         return new Vector(z.getDims(), 0, 0, a);
     }
 
-    public static Matrix gradient(Vector z) {
-        var grad = new float[z.getDims()][z.getDims()];
-        var data = z.getData();
-        for(int i = 0; i < z.getDims(); i++) {
-            for(int j = 0; j < z.getDims(); j++) {
+    public static Matrix gradient(Vector a) {
+        if(a == null) {
+            throw new NullPointerException();
+        }
+
+        var grad = new float[a.getDims()][a.getDims()];
+        var data = a.getData();
+        for(int i = 0; i < a.getDims(); i++) {
+            for(int j = 0; j < a.getDims(); j++) {
                 grad[i][j] = data[i] * ((i == j ? 1 : 0) - data[j]);
             }
         }
 
-        return new Matrix(z.getDims(), z.getDims(), 0, 0, grad);
+        return new Matrix(a.getDims(), a.getDims(), 0, 0, grad);
     }
 }
