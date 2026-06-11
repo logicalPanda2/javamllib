@@ -87,6 +87,26 @@ public class Vector {
 
         return new Vector(a.rows, 0, 0, result);
     }
+    public static Vector elementwise(Vector a, Vector b) {
+        if(a == null || b == null) {
+            throw new NullPointerException();
+        }
+        if(a.rows != b.rows) {
+            throw new DimensionMismatchException(
+                String.format(
+                    "Cannot multiply A and B as A has %d dimensions but B has %d dimensions",
+                    a.rows, b.rows
+                )
+            );
+        }
+
+        var result = new float[a.rows];
+        for(int i = 0; i < a.rows; i++) {
+            result[i] = a.data[i] * b.data[i];
+        }
+
+        return new Vector(a.rows, 0, 0, result);
+    }
     public static Matrix outer(Vector a, Vector b) {
         if(a == null || b == null) {
             throw new NullPointerException();
