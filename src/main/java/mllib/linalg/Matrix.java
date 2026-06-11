@@ -128,22 +128,6 @@ public class Matrix {
         
         return new Matrix(a.cols, a.rows, 0, 0, result);
     }
-    public static Matrix outer(Vector a, Vector b) {
-        if(a == null || b == null) {
-            throw new NullPointerException();
-        }
-
-        var result = new float[a.getDims()][b.getDims()];
-        var aData = a.getData();
-        var bData = b.getData();
-        for(int i = 0; i < a.getDims(); i++) {
-            for(int j = 0; j < b.getDims(); j++) {
-                result[i][j] = aData[i] * bData[j];
-            }
-        }
-
-        return new Matrix(a.getDims(), b.getDims(), 0, 0, result);
-    }
 
     public int getRows() {
         return this.rows;

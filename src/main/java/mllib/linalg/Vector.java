@@ -87,6 +87,20 @@ public class Vector {
 
         return new Vector(a.rows, 0, 0, result);
     }
+    public static Matrix outer(Vector a, Vector b) {
+        if(a == null || b == null) {
+            throw new NullPointerException();
+        }
+
+        var result = new float[a.rows][b.rows];
+        for(int i = 0; i < a.rows; i++) {
+            for(int j = 0; j < b.rows; j++) {
+                result[i][j] = a.data[i] * b.data[j];
+            }
+        }
+
+        return new Matrix(a.getDims(), b.getDims(), 0, 0, result);
+    }
 
     public int getDims() {
         return this.rows;
