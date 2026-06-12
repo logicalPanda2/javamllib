@@ -4,7 +4,7 @@ import mllib.linalg.Vector;
 import mllib.linalg.Matrix;
 import mllib.linalg.DimensionMismatchException;
 
-public class SGDOptimizer {
+public class SGD {
     public static Matrix step(Matrix W, Matrix dW, float lr) {
         if(W == null || dW == null) {
             throw new NullPointerException();

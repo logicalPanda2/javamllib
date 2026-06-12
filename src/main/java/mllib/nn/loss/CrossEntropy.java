@@ -3,7 +3,7 @@ package mllib.nn.loss;
 import mllib.linalg.Vector;
 import mllib.linalg.DimensionMismatchException;
 
-public class CrossEntropyLoss {
+public class CrossEntropy {
     public static final float EPSILON = 1e-8f;
 
     public static float compute(Vector p, Vector y) {
