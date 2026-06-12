@@ -4,8 +4,12 @@ import mllib.linalg.Vector;
 import mllib.linalg.Matrix;
 import mllib.linalg.DimensionMismatchException;
 
-public class SGD {
-    public static Matrix step(Matrix W, Matrix dW, float lr) {
+public class SGD implements Optimizer {
+    public static final SGD INSTANCE = new SGD();
+
+    private SGD() {}
+
+    public Matrix step(Matrix W, Matrix dW, float lr) {
         if(W == null || dW == null) {
             throw new NullPointerException();
         }
@@ -37,7 +41,7 @@ public class SGD {
 
         return new Matrix(W.getRows(), W.getCols(), 0, 0, result);
     }
-    public static Vector step(Vector b, Vector db, float lr) {
+    public Vector step(Vector b, Vector db, float lr) {
         if(b == null || db == null) {
             throw new NullPointerException();
         }
