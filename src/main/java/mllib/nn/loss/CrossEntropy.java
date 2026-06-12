@@ -3,10 +3,13 @@ package mllib.nn.loss;
 import mllib.linalg.Vector;
 import mllib.linalg.DimensionMismatchException;
 
-public class CrossEntropy {
+public class CrossEntropy implements Loss {
     public static final float EPSILON = 1e-8f;
+    public static final CrossEntropy INSTANCE = new CrossEntropy();
+    
+    private CrossEntropy() {}
 
-    public static float compute(Vector p, Vector y) {
+    public float compute(Vector p, Vector y) {
         if(p == null || y == null) {
             throw new NullPointerException();
         }
@@ -29,7 +32,7 @@ public class CrossEntropy {
         return -(float)loss;
     }
 
-    public static Vector gradient(Vector p, Vector y) {
+    public Vector gradient(Vector p, Vector y) {
         if(p == null || y == null) {
             throw new NullPointerException();
         }
