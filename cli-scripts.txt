@@ -1,0 +1,22 @@
+dependency order
+linalg/DimensionMismatchException -> linalg/Matrix -< linalg/Vector ->
+nn/activations/Activation -> nn/activations/* =
+nn/loss/Loss -> nn/loss/* =
+nn/optim/Optimizer -> nn/optim/* ->
+nn/core ->
+model/MLP ->
+Main
+
+COMPILE
+javac -d ./bin -cp ./bin ./src/main/java/mllib/linalg/DimensionMismatchException.java ./src/main/java/mllib/linalg/Matrix.java ./src/main/java/mllib/linalg/Vector.java
+javac -d ./bin -cp ./bin ./src/main/java/mllib/nn/activations/Activation.java ./src/main/java/mllib/nn/activations/ReLU.java ./src/main/java/mllib/nn/activations/Sigmoid.java ./src/main/java/mllib/nn/activations/Softmax.java ./src/main/java/mllib/nn/activations/Swish.java
+javac -d ./bin -cp ./bin ./src/main/java/mllib/nn/loss/Loss.java ./src/main/java/mllib/nn/loss/CrossEntropy.java
+javac -d ./bin -cp ./bin ./src/main/java/mllib/nn/optim/Optimizer.java ./src/main/java/mllib/nn/optim/SGD.java
+javac -d ./bin -cp ./bin ./src/main/java/mllib/nn/core/DenseLayer.java
+javac -d ./bin -cp ./bin ./src/main/java/mllib/model/MLP.java
+
+RUN
+javac -d ./bin -cp ./bin ./src/main/java/mllib/Main.java
+cd ./bin
+java mllib.Main
+cd ../
