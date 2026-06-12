@@ -121,6 +121,29 @@ public class Vector {
 
         return new Matrix(a.getDims(), b.getDims(), 0, 0, result);
     }
+    public static Matrix convert(Vector v, int r, int c) {
+        if(v == null) {
+            throw new NullPointerException();
+        }
+        if(v.getDims() != (r * c)) {
+            throw new DimensionMismatchException(
+                String.format(
+                    "Cannot convert V to a matrix as V has %d dimensions but %d * %d, or %d elements need to be in result M",
+                    v.getDims(), r, c, r * c
+                )
+            );
+        }
+
+        var result = new float[r][c];
+        var vData = v.getData();
+        for(int i = 0; i < r; i++) {
+            for(int j = 0; j < c; j++) {
+                result[i][j] = vData[i * c + j];
+            }
+        }
+        
+        return new Matrix(r, c, 0, 0, result);
+    }
 
     public int getDims() {
         return this.rows;
