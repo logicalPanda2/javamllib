@@ -1,7 +1,6 @@
 package mllib.nn.activations;
 
 import mllib.linalg.Vector;
-import mllib.linalg.Matrix;
 
 public class Softmax {
     public static Vector activate(Vector z) {
@@ -32,19 +31,19 @@ public class Softmax {
         return new Vector(z.getDims(), 0, 0, a);
     }
 
-    public static Matrix gradient(Vector a) {
+    public static Vector gradient(Vector a) {
         if(a == null) {
             throw new NullPointerException();
         }
 
-        var grad = new float[a.getDims()][a.getDims()];
+        var grad = new float[a.getDims() * a.getDims()];
         var data = a.getData();
         for(int i = 0; i < a.getDims(); i++) {
             for(int j = 0; j < a.getDims(); j++) {
-                grad[i][j] = data[i] * ((i == j ? 1 : 0) - data[j]);
+                grad[i * a.getDims() + j] = data[i] * ((i == j ? 1 : 0) - data[j]);
             }
         }
 
-        return new Matrix(a.getDims(), a.getDims(), 0, 0, grad);
+        return new Vector(a.getDims() * a.getDims(), 0, 0, grad);
     }
 }
