@@ -2,8 +2,12 @@ package mllib.nn.activations;
 
 import mllib.linalg.Vector;
 
-public class Swish {
-    public static Vector activate(Vector z) {
+public class Swish implements Activation {
+    public static final Swish INSTANCE = new Swish();
+
+    private Swish() {}
+
+    public Vector activate(Vector z) {
         if(z == null) {
             throw new NullPointerException();
         }
@@ -17,7 +21,7 @@ public class Swish {
         return new Vector(z.getDims(), 0, 0, a);
     }
 
-    public static Vector gradient(Vector a) {
+    public Vector gradient(Vector a) {
         if(a == null) {
             throw new NullPointerException();
         }

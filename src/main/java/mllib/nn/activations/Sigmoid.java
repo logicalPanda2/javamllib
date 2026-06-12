@@ -2,8 +2,12 @@ package mllib.nn.activations;
 
 import mllib.linalg.Vector;
 
-public class Sigmoid {
-    public static Vector activate(Vector z) {
+public class Sigmoid implements Activation {
+    public static final Sigmoid INSTANCE = new Sigmoid();
+
+    private Sigmoid() {}
+
+    public Vector activate(Vector z) {
         if(z == null) {
             throw new NullPointerException();
         }
@@ -17,7 +21,7 @@ public class Sigmoid {
         return new Vector(z.getDims(), 0, 0, a);
     }
 
-    public static Vector gradient(Vector a) {
+    public Vector gradient(Vector a) {
         if(a == null) {
             throw new NullPointerException();
         }

@@ -2,8 +2,12 @@ package mllib.nn.activations;
 
 import mllib.linalg.Vector;
 
-public class Softmax {
-    public static Vector activate(Vector z) {
+public class Softmax implements Activation {
+    public static final Softmax INSTANCE = new Softmax();
+
+    private Softmax() {}
+
+    public Vector activate(Vector z) {
         if(z == null) {
             throw new NullPointerException();
         }
@@ -31,7 +35,7 @@ public class Softmax {
         return new Vector(z.getDims(), 0, 0, a);
     }
 
-    public static Vector gradient(Vector a) {
+    public Vector gradient(Vector a) {
         if(a == null) {
             throw new NullPointerException();
         }
