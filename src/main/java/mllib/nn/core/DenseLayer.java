@@ -37,7 +37,16 @@ public class DenseLayer {
     public void setWeights(Matrix weights) {
         this.W = weights;
     }
+    public Matrix getWeights() {
+        return this.W;
+    }
     public void setBiases(Vector bias) {
         this.b = bias;
+    }
+    public Vector getBiases() {
+        return this.b;
+    }
+    public Activation getActivationFunction() {
+        return this.f;
     }
 }
