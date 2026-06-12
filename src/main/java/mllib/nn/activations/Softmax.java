@@ -24,7 +24,7 @@ public class Softmax implements Activation {
 
         float sum = 0.0f;
         for(int i = 0; i < z.getDims(); i++) {
-            a[i] = (int)Math.exp(data[i] - max);
+            a[i] = (float)Math.exp(data[i] - max);
             sum += a[i];
         }
 

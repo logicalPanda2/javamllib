@@ -15,7 +15,7 @@ public class Sigmoid implements Activation {
         var a = new float[z.getDims()];
         var data = z.getData();
         for(int i = 0; i < z.getDims(); i++) {
-            a[i] = (int)(1 / (1 + Math.exp(-data[i])));
+            a[i] = (float)(1 / (1 + Math.exp(-data[i])));
         }
 
         return new Vector(z.getDims(), 0, 0, a);
