@@ -49,7 +49,7 @@ public class CrossEntropy implements Loss {
         var yData = y.getData();
         var pData = p.getData();
         for(int i = 0; i < y.getDims(); i++) {
-            result[i] = -(yData[i] / pData[i]);
+            result[i] = pData[i] - yData[i];
         }
 
         return new Vector(p.getDims(), 0, 0, result);

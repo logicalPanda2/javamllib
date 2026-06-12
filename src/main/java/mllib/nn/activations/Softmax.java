@@ -40,14 +40,19 @@ public class Softmax implements Activation {
             throw new NullPointerException();
         }
 
-        var grad = new float[a.getDims() * a.getDims()];
-        var data = a.getData();
+        var grad = new float[a.getDims()];
         for(int i = 0; i < a.getDims(); i++) {
-            for(int j = 0; j < a.getDims(); j++) {
-                grad[i * a.getDims() + j] = data[i] * ((i == j ? 1 : 0) - data[j]);
-            }
+            grad[i] = 1;
         }
 
-        return new Vector(a.getDims() * a.getDims(), 0, 0, grad);
+        // var grad = new float[a.getDims() * a.getDims()];
+        // var data = a.getData();
+        // for(int i = 0; i < a.getDims(); i++) {
+        //     for(int j = 0; j < a.getDims(); j++) {
+        //         grad[i * a.getDims() + j] = data[i] * ((i == j ? 1 : 0) - data[j]);
+        //     }
+        // }
+
+        return new Vector(a.getDims(), 0, 0, grad);
     }
 }
