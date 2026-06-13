@@ -11,7 +11,7 @@ import mllib.nn.optim.SGD;
 public class Main {
     private static final int N_CLASSES = 10;
     private static final int N_EXAMPLES = 10;
-    private static final int EPOCH_COUNT = 10000;
+    private static final int EPOCH_COUNT = 12000;
     private static final float LEARNING_RATE = 1e-2f;
 
     private static Vector encode(String str) {
@@ -62,5 +62,6 @@ public class Main {
         var trainingLabels = createLabels(N_CLASSES, N_EXAMPLES);
 
         model.train(trainingData, trainingLabels, EPOCH_COUNT);
+        model.logEvaluation(trainingData, trainingLabels);
     }
 }

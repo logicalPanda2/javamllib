@@ -61,7 +61,7 @@ public class MLP {
             }
         }
 
-        System.out.println("Training complete.");
+        System.out.println("\nTraining complete.");
     }
     public void logEvaluation(
         Vector[] examples,
