@@ -63,6 +63,30 @@ public class MLP {
 
         System.out.println("Training complete.");
     }
+    public void logEvaluation(
+        Vector[] examples,
+        Vector[] labels
+    ) {
+        var forward = new Vector[layers.length + 1];
+
+        for(int i = 0; i < examples.length; i++) {
+            forward[0] = examples[i];
+            for(int j = 0; j < layers.length; j++) {
+                forward[j + 1] = layers[j].forward(forward[j]);
+            }
+            var lossValue = loss.compute(forward[layers.length], labels[i]);
+
+            System.out.println("--- PREDICTION " + i + " ---");
+            System.out.println("Loss: " + lossValue);
+            System.out.println("Truth | Prediction");
+
+            var p = forward[layers.length].getData();
+            var y = labels[i].getData();
+            for(int j = 0; j < forward[layers.length].getDims(); j++) {
+                System.out.println(" " + y[j] + "  | " + p[j]);
+            }
+        }
+    }
     public float[] inference(
         Vector input,
         Vector label
