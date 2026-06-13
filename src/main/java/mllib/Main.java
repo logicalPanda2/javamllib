@@ -9,6 +9,11 @@ import mllib.nn.loss.CrossEntropy;
 import mllib.nn.optim.SGD;
 
 public class Main {
+    private static final int N_CLASSES = 10;
+    private static final int N_EXAMPLES = 10;
+    private static final int EPOCH_COUNT = 10000;
+    private static final float LEARNING_RATE = 1e-2f;
+
     private static Vector encode(String str) {
         var result = new float[32];
         for(int i = 0; i < str.length(); i++) {
@@ -36,15 +41,13 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        float lr = 1e-2f;
         var model = new MLP(
-            CrossEntropy.INSTANCE, SGD.INSTANCE, lr,
+            CrossEntropy.INSTANCE, SGD.INSTANCE, LEARNING_RATE,
             new DenseLayer(32, 16, -0.05f, 0.05f, Swish.INSTANCE),
             new DenseLayer(16, 16, -0.05f, 0.05f, Swish.INSTANCE),
-            new DenseLayer(16, 10, -0.05f, 0.05f, Softmax.INSTANCE)
+            new DenseLayer(16, N_CLASSES, -0.05f, 0.05f, Softmax.INSTANCE)
         );
-        
-        var examples = new Vector[]{
+        var trainingData = new Vector[]{
             encode("zero"),
             encode("one"),
             encode("two"),
@@ -56,16 +59,8 @@ public class Main {
             encode("eight"),
             encode("nine"),
         };
-        var labels = createLabels(10, 10);
+        var trainingLabels = createLabels(N_CLASSES, N_EXAMPLES);
 
-        model.train(examples, labels, 20000);
-        for(int i = 0; i < 10; i++) {
-            var p = model.inference(examples[i], labels[i]);
-            System.out.println("Loss: " + p[0]);
-            System.out.println("-----");
-            for(int j = 1; j < 10 + 1; j++) {
-                System.out.println(p[j]);
-            }
-        }
+        model.train(trainingData, trainingLabels, EPOCH_COUNT);
     }
 }
